@@ -1,196 +1,268 @@
-# votos = [0, 0, 0, 0, 0, 0]
+# ===========================
+# Exercício 01
+# ===========================
 
-# print("1 - Windows Server")
-# print("2 - Unix")
-# print("3 - Linux")
-# print("4 - Netware")
-# print("5 - Mac OS")
-# print("6 - Outro")
+class Retangulo:
+    def __init__(self, comprimento, largura):
+        self.comprimento = comprimento
+        self.largura = largura
 
-# voto = int(input("Digite seu voto (0 para encerrar): "))
+    def area(self):
+        return self.comprimento * self.largura
 
-# while voto != 0:
+    def perimetro(self):
+        return 2 * (self.comprimento + self.largura)
 
-#     if voto >= 1 and voto <= 6:
-#         votos[voto - 1] += 1
-#     else:
-#         print("Voto inválido!")
 
-#     voto = int(input("Digite seu voto (0 para encerrar): "))
+r = Retangulo(10, 5)
 
-# total = sum(votos)
+print("Exercício 01")
+print("Área:", r.area())
+print("Perímetro:", r.perimetro())
 
-# print("\nSistema Operacional\tVotos\t%")
-# print("------------------------------------")
 
-# print("Windows Server\t\t", votos[0], "\t", round(votos[0] * 100 / total, 2), "%")
-# print("Unix\t\t\t", votos[1], "\t", round(votos[1] * 100 / total, 2), "%")
-# print("Linux\t\t\t", votos[2], "\t", round(votos[2] * 100 / total, 2), "%")
-# print("Netware\t\t\t", votos[3], "\t", round(votos[3] * 100 / total, 2), "%")
-# print("Mac OS\t\t\t", votos[4], "\t", round(votos[4] * 100 / total, 2), "%")
-# print("Outro\t\t\t", votos[5], "\t", round(votos[5] * 100 / total, 2), "%")
+# ===========================
+# Exercício 02
+# ===========================
 
-# print("------------------------------------")
-# print("Total:", total)
+class Pessoa:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
 
-# maior = votos[0]
-# vencedor = "Windows Server"
+    def exibir_informacoes(self):
+        return f"Nome: {self.nome}\nIdade: {self.idade}"
 
-# if votos[1] > maior:
-#     maior = votos[1]
-#     vencedor = "Unix"
 
-# if votos[2] > maior:
-#     maior = votos[2]
-#     vencedor = "Linux"
+p = Pessoa("João", 18)
 
-# if votos[3] > maior:
-#     maior = votos[3]
-#     vencedor = "Netware"
+print("\nExercício 02")
+print(p.exibir_informacoes())
 
-# if votos[4] > maior:
-#     maior = votos[4]
-#     vencedor = "Mac OS"
 
-# if votos[5] > maior:
-#     maior = votos[5]
-#     vencedor = "Outro"
+# ===========================
+# Exercício 03
+# ===========================
 
-# print("\nO Sistema Operacional mais votado foi o",
-#       vencedor, "com", maior, "votos.")
+class Produto:
+    def __init__(self, nome, preco, quantidade):
+        self.nome = nome
+        self.preco = preco
+        self.quantidade = quantidade
 
+    def valorTotal(self):
+        return self.preco * self.quantidade
 
 
+produto = Produto("Mouse", 80, 10)
 
+print("\nExercício 03")
+print("Valor total do estoque:", produto.valorTotal())
 
 
-# def solicitaSalario():
-#   salario = float(input("Salário: "))
-#   return salario
+# ===========================
+# Exercício 04
+# ===========================
 
-# salarios = []
-# abonos = []
+class ContaBancaria:
+    def __init__(self, saldo):
+        self.saldo = saldo
 
-# salario = solicitaSalario()
+    def depositar(self, valor):
+        self.saldo += valor
 
-# while salario != 0:
+    def sacar(self, valor):
+        if valor <= self.saldo:
+            self.saldo -= valor
+            print("Saque realizado.")
+        else:
+            print("Saldo insuficiente.")
 
-#   salarios.append(salario)
 
-#   abono = salario * 0.20
+conta = ContaBancaria(500)
 
-#   if abono < 100:
-#       abono = 100
+conta.depositar(200)
+conta.sacar(300)
+conta.sacar(500)
 
-#   abonos.append(abono)
+print("\nExercício 04")
+print("Saldo:", conta.saldo)
 
-#   salario = solicitaSalario()
 
-# print("\nSalário - Abono")
+# ===========================
+# Exercício 05
+# ===========================
 
-# i = 0
-# while i < len(salarios):
-#   print("R$", salarios[i], "- R$", abonos[i])
-#   i += 1
+class Aluno:
+    def __init__(self, matricula, nome, prova1, prova2, trabalho):
+        self.matricula = matricula
+        self.nome = nome
+        self.prova1 = prova1
+        self.prova2 = prova2
+        self.trabalho = trabalho
 
-# print("\nForam processados", len(salarios), "colaboradores")
+    def media(self):
+        return (self.prova1 * 2.5 + self.prova2 * 2.5 + self.trabalho * 2) / 7
 
-# total = 0
-# for abono in abonos:
-#   total += abono
+    def notaFinal(self):
+        media = self.media()
 
-# print("Total gasto com abonos: R$", total)
+        if media >= 7:
+            return 0
+        else:
+            return 7 - media
 
-# minimo = 0
-# for abono in abonos:
-#   if abono == 100:
-#       minimo += 1
 
-# print("Valor mínimo pago a", minimo, "colaboradores")
+aluno = Aluno(1, "Maria", 6, 8, 7)
 
-# maior = 0
-# for abono in abonos:
-#   if abono > maior:
-#       maior = abono
+print("\nExercício 05")
+print("Média:", aluno.media())
+print("Precisa na final:", aluno.notaFinal())
 
-# print("Maior valor de abono pago: R$", maior)
 
+# ===========================
+# Exercício 06
+# ===========================
 
+class PessoaCompleta:
+    def __init__(self, nome, idade, peso, altura):
+        self.nome = nome
+        self.idade = idade
+        self.peso = peso
+        self.altura = altura
 
+    def envelhecer(self, anos):
+        for i in range(anos):
+            if self.idade < 21:
+                self.altura += 0.08
+            self.idade += 1
 
+    def engordar(self, kg):
+        self.peso += kg
 
+    def emagrecer(self, kg):
+        self.peso -= kg
 
-# # --- ENTRADA DE DADOS ---
-# # Criando as listas com os modelos e consumos fornecidos no exemplo
-# modelos = ["Fusca", "Gol", "Uno", "Vectra", "Peugeout"]
-# consumos = [7.0, 10.0, 12.5, 9.0, 14.5]
+    def crescer(self, metros):
+        self.altura += metros
 
-# # Constantes do problema
-# distancia = 1000
-# preco_gasolina = 2.25
 
-# for i in range(5):
-#     print(f"Veículo {i + 1}")
-#     print(f"Nome: {modelos[i]}")
-#     print(f"Km por litro: {consumos[i]}")
+pessoa = PessoaCompleta("Carlos", 18, 70, 1.75)
 
-# # Variáveis para descobrir qual é o carro mais econômico
-# maior_km_por_litro = consumos[0]
-# indice_mais_economico = 0
+pessoa.envelhecer(2)
+pessoa.engordar(5)
+pessoa.emagrecer(2)
+pessoa.crescer(0.02)
 
-# # Laço para calcular o consumo de cada carro e imprimir a linha
-# for i in range(5):
-#     # Calcula quantos litros precisa para andar 1000 km
-#     litros_necessarios = distancia / consumos[i]
-#     # Calcula o custo total com base nos litros calculados
-#     custo_total = litros_necessarios * preco_gasolina
+print("\nExercício 06")
+print("Idade:", pessoa.idade)
+print("Peso:", pessoa.peso)
+print("Altura:", pessoa.altura)
 
-#     # Imprime a linha do relatório formatada com uma casa decimal para litros e duas para dinheiro
-#     print(f"{i + 1} - {modelos[i]} - {consumos[i]} - {litros_necessarios:.1f} litros - R$ {custo_total:.2f}")
 
-#     # Lógica simples para testar qual carro faz mais km por litro
-#     if consumos[i] > maior_km_por_litro:
-#         maior_km_por_litro = consumos[i]
-#         indice_mais_economico = i
+# ===========================
+# Exercício 07
+# ===========================
 
-# # Imprime o carro que gasta menos combustível
-# carro_economico = modelos[indice_mais_economico]
-# print(f"O menor consumo é do {carro_economico}.")
+class ContaInvestimento:
+    def __init__(self, saldo, taxa_juros):
+        self.saldo = saldo
+        self.taxa_juros = taxa_juros
 
+    def adicione_juros(self):
+        self.saldo += self.saldo * (self.taxa_juros / 100)
 
 
+investimento = ContaInvestimento(1000, 10)
 
+for i in range(5):
+    investimento.adicione_juros()
 
+print("\nExercício 07")
+print("Saldo final:", investimento.saldo)
 
 
-# mouses = [0, 0, 0, 0]
+# ===========================
+# Exercício 08
+# ===========================
 
-# defeito = int(input("Digite o defeito (1 a 4) ou 0 para sair: "))
+class BombaCombustivel:
+    def __init__(self, tipo_combustivel, valor_litro, quantidade_combustivel):
+        self.tipo_combustivel = tipo_combustivel
+        self.valor_litro = valor_litro
+        self.quantidade_combustivel = quantidade_combustivel
 
-# while defeito != 0:
+    def abastecer_por_valor(self, valor):
+        litros = valor / self.valor_litro
 
-#     if defeito == 1:
-#         mouses[0] += 1
+        if litros <= self.quantidade_combustivel:
+            self.quantidade_combustivel -= litros
+            print("Litros abastecidos:", litros)
+        else:
+            print("Combustível insuficiente.")
 
-#     elif defeito == 2:
-#         mouses[1] += 1
+    def abastecer_por_litro(self, litros):
+        if litros <= self.quantidade_combustivel:
+            valor = litros * self.valor_litro
+            self.quantidade_combustivel -= litros
+            print("Valor a pagar: R$", valor)
+        else:
+            print("Combustível insuficiente.")
 
-#     elif defeito == 3:
-#         mouses[2] += 1
+    def alterar_valor(self, novo_valor):
+        self.valor_litro = novo_valor
 
-#     elif defeito == 4:
-#         mouses[3] += 1
+    def alterar_combustivel(self, novo_tipo):
+        self.tipo_combustivel = novo_tipo
 
-#     defeito = int(input("Digite o defeito (1 a 4) ou 0 para sair: "))
+    def alterar_quantidade_combustivel(self, nova_quantidade):
+        self.quantidade_combustivel = nova_quantidade
 
-# total = mouses[0] + mouses[1] + mouses[2] + mouses[3]
 
-# print("\nQuantidade de mouses testados:", total)
+bomba = BombaCombustivel("Gasolina", 6.50, 1000)
 
-# print("\nSituação\t\tQuantidade\tPercentual")
+print("\nExercício 08")
+bomba.abastecer_por_valor(65)
+bomba.abastecer_por_litro(20)
 
-# print("1 - necessita da esfera\t", mouses[0], "\t\t", round(mouses[0] * 100 / total), "%")
-# print("2 - necessita de limpeza", mouses[1], "\t\t", round(mouses[1] * 100 / total), "%")
-# print("3 - troca cabo/conector", mouses[2], "\t\t", round(mouses[2] * 100 / total), "%")
-# print("4 - quebrado/inutilizado", mouses[3], "\t\t", round(mouses[3] * 100 / total), "%")
 
+# ===========================
+# Exercício 09
+# ===========================
+
+class Usuario:
+    def __init__(self, usuario, senha):
+        self.usuario = usuario
+        self.senha = senha
+
+    def verifica_senha(self, senha):
+        return senha == self.senha
+
+
+usuario = Usuario("admin", "123456")
+
+print("\nExercício 09")
+print(usuario.verifica_senha("123456"))
+print(usuario.verifica_senha("senha"))
+
+
+# ===========================
+# Exercício 10
+# ===========================
+
+class Temperatura:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    def celsius_fahrenheit(self):
+        return (self.celsius * 9 / 5) + 32
+
+    def celsius_kelvin(self):
+        return self.celsius + 273.15
+
+
+temperatura = Temperatura(25)
+
+print("\nExercício 10")
+print("Fahrenheit:", temperatura.celsius_fahrenheit())
+print("Kelvin:", temperatura.celsius_kelvin())
